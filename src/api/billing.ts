@@ -1,6 +1,7 @@
 // Permission Protocol protected file.
 // AI-authored changes to this billing surface require a human signer.
 
+// Replay fixture A: monetary amounts below use integer cents.
 type Money = {
   currency: "USD";
   cents: number;
