@@ -1,17 +1,22 @@
 name: Permission Protocol
-on: [pull_request]
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 jobs:
   approval:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
-      statuses: write
-      checks: write
     steps:
-      - uses: permission-protocol/gate@v1
+      - uses: permission-protocol/deploy-gate@565664859201f157602c8a03278d2cccb111d516
+        env:
+          GH_REPO: ${{ github.repository }}
         with:
           pp-api-key: ${{ secrets.PP_API_KEY }}
           pp-base-url: https://app.permissionprotocol.com
+          mode: pr
+          post-comment: 'false'
+          protected-paths: '^(\.github/workflows/|migrations/|src/api/billing\.ts$|\.pp-policy\.yml$)'
           fail-mode: closed
           production-environments: production,prod,live
